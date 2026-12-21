@@ -54,7 +54,7 @@ table+table{margin-top:12px}
 .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 14px;padding:16px 0}
 .logos img{height:50px;width:auto;object-fit:contain}
 .logos .lg-sgbp{height:64px}
-@media(max-width:600px){.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;gap:16px 8px}.logos img{max-width:100%}}
+
 .logos .lg-iso9001-14001{height:46px}
 .dlh{font-size:13px;font-weight:700;color:#4A524D;margin-top:4px}
 .docs{list-style:none;margin-top:8px;border:1px solid #EEF1EC;border-radius:16px;overflow:hidden}
@@ -124,6 +124,8 @@ body:lang(ko),.lmenu button:lang(ko){font-family:'Quicksand',"Apple SD Gothic Ne
 body:lang(th),.lmenu button:lang(th){font-family:'Quicksand',"Thonburi","Leelawadee UI","Tahoma","Noto Sans Thai",sans-serif}
 html:not([lang=vi]) h2{letter-spacing:.02em}
 @media(min-width:700px){body{padding:24px 0}.app{border-radius:24px;min-height:auto;box-shadow:0 10px 40px rgba(30,50,30,.12)}}
+
+@media(max-width:600px){.logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;justify-items:center;gap:20px 6px;margin:0 -8px}.logos img,.logos img[class]{height:auto;width:auto;max-width:100%;max-height:125px}}
 </style>
 </head>
 <body>
