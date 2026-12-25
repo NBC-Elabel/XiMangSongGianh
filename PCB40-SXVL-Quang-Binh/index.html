@@ -84,6 +84,7 @@ footer b{color:#2C6E2F;font-size:13px}
 .tabs .pill{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;box-shadow:0 2px 8px rgba(30,50,30,.12);transition:transform .3s cubic-bezier(.4,0,.2,1)}
 .tabs[data-i="1"] .pill{transform:translateX(100%)}
 .tp{animation:fade .3s ease}
+.origin-only .pinfo~section,.origin-only+footer{display:none}main.origin-only{padding-bottom:36px}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* 20.12: bang cap phoi trong 1 khung bo goc */
 .mix{margin-top:12px;padding:6px;border-radius:16px;background:#EEF5EA}
@@ -188,7 +189,7 @@ html:not([lang=vi]) h2{letter-spacing:.02em}
   var t=document.getElementById('track'),d=document.querySelectorAll('#dots i');
   t.addEventListener('scroll',function(){var i=Math.round(t.scrollLeft/t.clientWidth);for(var k=0;k<d.length;k++)d[k].className=k===i?'on':'';},{passive:true});
   var tb=document.getElementById('tabs'),bs=tb.querySelectorAll('button');
-  function sel(i,f){tb.setAttribute('data-i',i);for(var k=0;k<bs.length;k++){var on=k===i;bs[k].setAttribute('aria-selected',on);bs[k].tabIndex=on?0:-1;document.getElementById('p'+k).hidden=!on;}if(f)bs[i].focus();}
+  function sel(i,f){tb.setAttribute('data-i',i);for(var k=0;k<bs.length;k++){var on=k===i;bs[k].setAttribute('aria-selected',on);bs[k].tabIndex=on?0:-1;document.getElementById('p'+k).hidden=!on;}document.querySelector('main').classList.toggle('origin-only',i===1);if(f)bs[i].focus();}
   for(var k=0;k<bs.length;k++)(function(i){bs[i].addEventListener('click',function(){sel(i);});bs[i].addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();sel(1-i,true);}});})(k);
   var v=document.getElementById('vid');
   v.addEventListener('loadedmetadata',function(){document.getElementById('clip').hidden=false;});
